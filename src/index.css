@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1119;
+    --surface: #111620;
+    --surface2: #171e2e;
+    --border: rgba(80, 140, 255, 0.1);
+    --border2: rgba(80, 140, 255, 0.22);
+    --accent: #3b82f6;
+    --accent2: #10d98a;
+    --accent3: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f8;
+    --text2: #7d90b0;
+    --text3: #3d4f6a;
+  }
+
+  body {
+    @apply bg-[#07090f] text-[#e2e8f8] font-sans antialiased;
+    font-family:
+      "DM Sans",
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1119;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3d4f6a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7d90b0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-blink {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 0.6s linear infinite;
+}
+
+/* Glass morphism utilities */
+.glass-topbar {
+  background: rgba(7, 9, 15, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+/* src/index.css (add these CSS classes for classification styles) */
+.cls-low {
+  background: rgba(147, 197, 253, 0.1);
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+}
+.cls-normal {
+  background: rgba(16, 217, 138, 0.1);
+  color: #10d98a;
+  border: 1px solid rgba(16, 217, 138, 0.2);
+}
+.cls-elevated {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.cls-high {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
